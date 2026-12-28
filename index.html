@@ -215,10 +215,49 @@
       const c = COUNTRIES[countrySelect.value];
       const days = Math.max(1, parseInt(daysInput.value || "1", 10));
 
-      airlineCard.innerHTML = `
+            airlineCard.innerHTML = `
         <h2>${a.name}</h2>
         <div class="row"><strong>Artículo personal:</strong> ${a.personal}</div>
         <div class="row"><strong>Cabina:</strong> ${a.cabin}</div>
         <div class="row"><strong>Aviso:</strong> ${a.tip}</div>
         <div class="row"><a href="${a.url}" target="_blank" rel="noopener">Web oficial de equipaje</a></div>
-        <div class="meta">Referencia: ${a.updated} (verificar antes de volar
+        <div class="meta">Referencia: ${a.updated} (verificar antes de volar)</div>
+      `;
+
+      const badge = c.needsAdapter
+        ? `<span class="badge badge-warn">Necesitas adaptador desde España</span>`
+        : `<span class="badge badge-ok">No necesitas adaptador</span>`;
+
+      countryCard.innerHTML = `
+        <h2>${c.name}</h2>
+        <div class="row"><strong>Enchufes:</strong> ${c.plugs}</div>
+        <div class="row"><strong>Voltaje:</strong> ${c.voltage}</div>
+        <div class="row"><strong>Moneda:</strong> ${c.currency}</div>
+        <div class="row"><strong>Nota:</strong> ${c.note}</div>
+        ${badge}
+        <div class="meta">Referencia: ${c.updated}</div>
+      `;
+
+      const items = [
+        `${days} mudas y calcetines (o plan de lavandería)`,
+        c.needsAdapter ? `Adaptador de enchufe (${c.plugs})` : "Cargador habitual (sin adaptador)",
+        "Batería externa (siempre en equipaje de mano)",
+        "Documentación, tarjetas y copia digital del billete",
+        "Botiquín básico y medicación con receta si aplica"
+      ];
+
+      checklistBox.innerHTML = items.map((text, idx) => `
+        <label class="check-item">
+          <input type="checkbox" id="chk_${idx}" />
+          <span>${text}</span>
+        </label>
+      `).join("");
+    }
+
+    airlineSelect.addEventListener("change", render);
+    countrySelect.addEventListener("change", render);
+    daysInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>  
