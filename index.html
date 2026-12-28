@@ -15,6 +15,16 @@
       --warn: #f59e0b;
       --border: #334155;
     }
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --border: #cbd5e1;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -23,17 +33,37 @@
       color: var(--text);
       padding: 20px;
     }
-    .app {
-      max-width: 720px;
-      margin: 0 auto;
+    .app { max-width: 820px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
     h1 { margin: 0 0 6px; font-size: 1.7rem; }
-    .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+    .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: transparent;
+      font-weight: 600;
+    }
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
     select, input {
@@ -43,7 +73,7 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
     .grid {
       display: grid;
@@ -55,7 +85,9 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
+      margin-top: 14px;
     }
+    .grid .card { margin-top: 0; }
     .card h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
     .row { margin: 8px 0; line-height: 1.45; }
     .badge {
@@ -66,31 +98,60 @@
       font-weight: 600;
       margin-top: 6px;
     }
-    .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .badge-ok { background: rgba(34, 197, 94, 0.18); color: var(--ok); }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
     a { color: var(--accent); }
-    .checklist { margin-top: 16px; }
+    .progress-wrap {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 0.2s ease;
+    }
     .check-item {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 8px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
     }
     .check-item:last-child { border-bottom: none; }
     .check-item input { width: auto; transform: scale(1.2); }
-    .meta { margin-top: 14px; font-size: 0.8rem; color: var(--muted); }
+    .check-item span.done { text-decoration: line-through; color: var(--muted); }
+    .del-btn { margin-left: auto; padding: 4px 8px; font-size: 0.8rem; }
+    .add-row { display: flex; gap: 8px; margin-top: 12px; }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .meta { margin-top: 12px; font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="app">
-    <h1>¿Qué me llevo de viaje?</h1>
-    <p class="sub">Consulta rápida de medidas de cabina, enchufes desde España y checklist.</p>
+    <div class="top">
+      <div>
+        <h1>¿Qué me llevo de viaje?</h1>
+        <p class="sub">Equipaje, enchufes desde España, presupuesto y checklist guardado en tu iPad.</p>
+      </div>
+      <button id="themeBtn" type="button">Tema claro</button>
+    </div>
 
     <div class="controls">
       <div>
+        <label for="airlineSearch">Buscar aerolínea</label>
+        <input id="airlineSearch" type="search" placeholder="Ej. Ryanair, Wizz..." />
+      </div>
+      <div>
         <label for="airlineSelect">Aerolínea</label>
         <select id="airlineSelect"></select>
+      </div>
+      <div>
+        <label for="countrySearch">Buscar destino</label>
+        <input id="countrySearch" type="search" placeholder="Ej. Japón, Italia..." />
       </div>
       <div>
         <label for="countrySelect">Destino</label>
@@ -98,7 +159,19 @@
       </div>
       <div>
         <label for="daysInput">Días de viaje</label>
-        <input id="daysInput" type="number" min="1" max="60" value="5" />
+        <input id="daysInput" type="number" min="1" max="90" value="5" />
+      </div>
+      <div>
+        <label for="climateSelect">Tipo de viaje</label>
+        <select id="climateSelect">
+          <option value="templado">Templado / ciudad</option>
+          <option value="frio">Frío / invierno</option>
+          <option value="playa">Playa / calor</option>
+        </select>
+      </div>
+      <div>
+        <label for="budgetInput">Presupuesto diario (€)</label>
+        <input id="budgetInput" type="number" min="0" max="2000" step="5" value="80" />
       </div>
     </div>
 
@@ -107,157 +180,145 @@
       <section class="card" id="countryCard"></section>
     </div>
 
-    <section class="card checklist">
-      <h2>Checklist sugerido</h2>
+    <section class="card">
+      <h2>Presupuesto estimado y cabina</h2>
+      <div id="budgetBox" class="row"></div>
+      <div class="row"><strong>Líquidos:</strong> envases de máx. 100 ml en bolsa transparente (salvo controles con escáner nuevo donde aplique).</div>
+      <div class="row"><strong>Baterías externas:</strong> siempre en equipaje de mano, nunca facturadas.</div>
+    </section>
+
+    <section class="card">
+      <h2>Checklist inteligente</h2>
+      <div id="progressText" class="meta"></div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
       <div id="checklistBox"></div>
+      <div class="add-row">
+        <input id="customItemInput" type="text" placeholder="Añadir ítem propio (ej. cargador de reloj)" />
+        <button id="addItemBtn" class="primary" type="button">Añadir</button>
+      </div>
+      <div class="actions-row">
+        <button id="copyBtn" type="button">Copiar resumen para WhatsApp</button>
+        <button id="resetChecksBtn" type="button">Reiniciar checks</button>
+      </div>
     </section>
   </div>
 
   <script>
-    // Datos iniciales de ejemplo: revísalos y actualízalos antes de publicar.
     const AIRLINES = [
-      {
-        name: "Ryanair",
-        personal: "40 × 20 × 25 cm (gratis bajo el asiento)",
-        cabin: "55 × 40 × 20 cm, máx. 10 kg (requiere prioridad/extra)",
-        tip: "Si no pagas prioridad, revisa bien el tamaño de la mochila.",
-        url: "https://help.ryanair.com/",
-        updated: "2026"
-      },
-      {
-        name: "Vueling",
-        personal: "40 × 20 × 30 cm, máx. 10 kg (incluido)",
-        cabin: "55 × 40 × 20 cm, máx. 10 kg (según tarifa/asiento)",
-        tip: "Comprueba tu tarifa en el pase de abordar antes de ir al aeropuerto.",
-        url: "https://www.vueling.com/",
-        updated: "2026"
-      },
-      {
-        name: "Iberia",
-        personal: "40 × 30 × 15 cm (incluido)",
-        cabin: "56 × 40 × 25 cm, máx. 10 kg (según billete)",
-        tip: "En vuelos llenos pueden bodeguear cabina en puerta sin coste.",
-        url: "https://www.iberia.com/",
-        updated: "2026"
-      },
-      {
-        name: "easyJet",
-        personal: "45 × 36 × 20 cm, máx. 15 kg (incluido)",
-        cabin: "56 × 45 × 25 cm, máx. 15 kg (extra/manos libres)",
-        tip: "El bulto base es algo más generoso que en otras low-cost.",
-        url: "https://www.easyjet.com/",
-        updated: "2026"
+      { name: "Ryanair", personal: "40 × 20 × 25 cm (gratis)", cabin: "55 × 40 × 20 cm, 10 kg (prioridad)", tip: "Revisa la mochila antes de embarcar.", url: "https://help.ryanair.com/", updated: "2026" },
+      { name: "Vueling", personal: "40 × 20 × 30 cm, 10 kg", cabin: "55 × 40 × 20 cm, 10 kg (según tarifa)", tip: "Confirma tu tarifa en el pase de abordar.", url: "https://www.vueling.com/", updated: "2026" },
+      { name: "Iberia", personal: "40 × 30 × 15 cm", cabin: "56 × 40 × 25 cm, 10 kg (según billete)", tip: "En vuelos llenos pueden bodeguear cabina.", url: "https://www.iberia.com/", updated: "2026" },
+      { name: "Iberia Express", personal: "40 × 30 × 15 cm", cabin: "56 × 40 × 25 cm, 10 kg", tip: "Misma política base que Iberia en corto radio.", url: "https://www.iberiaexpress.com/", updated:
+      const STORE_KEY = "qml_state_v1";
+    const defaultState = {
+      theme: "dark",
+      airlineIdx: 0,
+      countryIdx: 0,
+      days: 5,
+      climate: "templado",
+      budget: 80,
+      checked: {},
+      customItems: []
+    };
+
+    function loadState() {
+      try {
+        return { ...defaultState, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") };
+      } catch {
+        return { ...defaultState };
       }
-    ];
+    }
 
-    const COUNTRIES = [
-      {
-        name: "Reino Unido",
-        plugs: "Tipo G",
-        needsAdapter: true,
-        voltage: "230 V / 50 Hz",
-        currency: "Libra esterlina (GBP)",
-        note: "Revisa pasaporte/ETA vigente y normas de roaming según operadora.",
-        updated: "2026"
-      },
-      {
-        name: "Estados Unidos",
-        plugs: "Tipos A y B",
-        needsAdapter: true,
-        voltage: "120 V / 60 Hz",
-        currency: "Dólar estadounidense (USD)",
-        note: "Muchos cargadores soportan 100–240 V, pero revisa secadores o planchas.",
-        updated: "2026"
-      },
-      {
-        name: "Japón",
-        plugs: "Tipos A y B",
-        needsAdapter: true,
-        voltage: "100 V / 50–60 Hz",
-        currency: "Yen japonés (JPY)",
-        note: "Lleva efectivo para templos/comercios pequeños y revisa medicación.",
-        updated: "2026"
-      },
-      {
-        name: "Portugal",
-        plugs: "Tipos C y F",
-        needsAdapter: false,
-        voltage: "230 V / 50 Hz",
-        currency: "Euro (EUR)",
-        note: "Mismo enchufe que en España; no necesitas adaptador.",
-        updated: "2026"
-      }
-    ];
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
 
-    const airlineSelect = document.getElementById("airlineSelect");
-    const countrySelect = document.getElementById("countrySelect");
-    const daysInput = document.getElementById("daysInput");
-    const airlineCard = document.getElementById("airlineCard");
-    const countryCard = document.getElementById("countryCard");
-    const checklistBox = document.getElementById("checklistBox");
+    const els = {
+      themeBtn: document.getElementById("themeBtn"),
+      airlineSearch: document.getElementById("airlineSearch"),
+      airlineSelect: document.getElementById("airlineSelect"),
+      countrySearch: document.getElementById("countrySearch"),
+      countrySelect: document.getElementById("countrySelect"),
+      daysInput: document.getElementById("daysInput"),
+      climateSelect: document.getElementById("climateSelect"),
+      budgetInput: document.getElementById("budgetInput"),
+      airlineCard: document.getElementById("airlineCard"),
+      countryCard: document.getElementById("countryCard"),
+      budgetBox: document.getElementById("budgetBox"),
+      checklistBox: document.getElementById("checklistBox"),
+      progressText: document.getElementById("progressText"),
+      progressBar: document.getElementById("progressBar"),
+      customItemInput: document.getElementById("customItemInput"),
+      addItemBtn: document.getElementById("addItemBtn"),
+      copyBtn: document.getElementById("copyBtn"),
+      resetChecksBtn: document.getElementById("resetChecksBtn")
+    };
 
-    AIRLINES.forEach((a, i) => {
-      const opt = document.createElement("option");
-      opt.value = i;
-      opt.textContent = a.name;
-      airlineSelect.appendChild(opt);
-    });
+    function applyTheme() {
+      document.body.classList.toggle("light", state.theme === "light");
+      els.themeBtn.textContent = state.theme === "light" ? "Tema oscuro" : "Tema claro";
+    }
 
-    COUNTRIES.forEach((c, i) => {
-      const opt = document.createElement("option");
-      opt.value = i;
-      opt.textContent = c.name;
-      countrySelect.appendChild(opt);
-    });
+    function fillSelect(selectEl, list, query, currentIdx) {
+      const q = (query || "").trim().toLowerCase();
+      const matches = list
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => item.name.toLowerCase().includes(q));
+      const pool = matches.length ? matches : list.map((item, idx) => ({ item, idx }));
+      selectEl.innerHTML = pool
+        .map(({ item, idx }) => `<option value="${idx}">${item.name}</option>`) .join(""); const valid = pool.some((m) => m.idx === currentIdx) ? currentIdx : pool[0].idx; selectEl.value = String(valid); return valid; }  function buildItems(country, days, climate) { const items = [ { id: "base_1", text: `${days} mudas y calcetines (o plan de lavandería)` },
+        { id: "base_2", text: country.needsAdapter ? `Adaptador de enchufe (${country.plugs})` : "Cargador habitual (sin adaptador)" }, { id: "base_3", text: "Batería externa (siempre en equipaje de mano)" }, { id: "base_4", text: "Documentación, tarjetas y copia digital del billete" }, { id: "base_5", text: "Botiquín básico y medicación con receta" } ]; if (climate === "frio") { items.push({ id: "cli_1", text: "Abrigo térmico, gorro, guantes y bufanda" }); } else if (climate === "playa") { items.push({ id: "cli_2", text: "Bañador, protector solar y chanclas" }); } else { items.push({ id: "cli_3", text: "Chaqueta ligera o cortavientos" }); } state.customItems.forEach((txt, i) => items.push({ id: `custom_${i}`, text: txt, customIdx: i }));
+      return items;
+    }
 
     function render() {
-      const a = AIRLINES[airlineSelect.value];
-      const c = COUNTRIES[countrySelect.value];
-      const days = Math.max(1, parseInt(daysInput.value || "1", 10));
+      applyTheme();
+      state.airlineIdx = fillSelect(els.airlineSelect, AIRLINES, els.airlineSearch.value, state.airlineIdx);
+      state.countryIdx = fillSelect(els.countrySelect, COUNTRIES, els.countrySearch.value, state.countryIdx);
+      els.daysInput.value = state.days;
+      els.climateSelect.value = state.climate;
+      els.budgetInput.value = state.budget;
 
-            airlineCard.innerHTML = `
+      const a = AIRLINES[state.airlineIdx];
+      const c = COUNTRIES[state.countryIdx];
+      const days = Math.max(1, parseInt(state.days || 1, 10));
+      const budget = Math.max(0, parseFloat(state.budget || 0));
+
+      els.airlineCard.innerHTML = `
         <h2>${a.name}</h2>
         <div class="row"><strong>Artículo personal:</strong> ${a.personal}</div>
         <div class="row"><strong>Cabina:</strong> ${a.cabin}</div>
         <div class="row"><strong>Aviso:</strong> ${a.tip}</div>
-        <div class="row"><a href="${a.url}" target="_blank" rel="noopener">Web oficial de equipaje</a></div>
-        <div class="meta">Referencia: ${a.updated} (verificar antes de volar)</div>
+        <div class="row"><a href="${a.url}" target="_blank" rel="noopener">Web oficial</a></div>
+        <div class="meta">Referencia: ${a.updated}</div>
       `;
 
       const badge = c.needsAdapter
         ? `<span class="badge badge-warn">Necesitas adaptador desde España</span>`
         : `<span class="badge badge-ok">No necesitas adaptador</span>`;
 
-      countryCard.innerHTML = `
+      els.countryCard.innerHTML = `
         <h2>${c.name}</h2>
         <div class="row"><strong>Enchufes:</strong> ${c.plugs}</div>
         <div class="row"><strong>Voltaje:</strong> ${c.voltage}</div>
         <div class="row"><strong>Moneda:</strong> ${c.currency}</div>
-        <div class="row"><strong>Nota:</strong> ${c.note}</div>
-        ${badge}
+        <div class="row"><strong>Nota:</strong> ${c.note}</div>${badge}
         <div class="meta">Referencia: ${c.updated}</div>
       `;
 
-      const items = [
-        `${days} mudas y calcetines (o plan de lavandería)`,
-        c.needsAdapter ? `Adaptador de enchufe (${c.plugs})` : "Cargador habitual (sin adaptador)",
-        "Batería externa (siempre en equipaje de mano)",
-        "Documentación, tarjetas y copia digital del billete",
-        "Botiquín básico y medicación con receta si aplica"
-      ];
+      els.budgetBox.innerHTML = `<strong>Estimación orientativa:</strong> ${(days * budget).toFixed(0)} € (${days} días × ${budget} €/día, en ${c.currency}).`;
 
-      checklistBox.innerHTML = items.map((text, idx) => `
-        <label class="check-item">
-          <input type="checkbox" id="chk_${idx}" />
-          <span>${text}</span>
-        </label>
-      `).join("");
-    }
+      const items = buildItems(c, days, state.climate);
+      const doneCount = items.filter((it) => !!state.checked[it.id]).length;
+      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+      els.progressText.textContent = `Completado: ${doneCount} de${items.length} (${pct}\%)`; els.progressBar.style.width = `${pct}%`;
 
-    airlineSelect.addEventListener("change", render);
-    countrySelect.addEventListener("change", render);
-    daysInput.addEventListener("input", render);
-    render();
-  </script>
-</body>
-</html>  
+      els.checklistBox.innerHTML = items.map((it) => {
+        const checked = !!state.checked[it.id];
+        const del = it.customIdx !== undefined
+          ? `<button class="del-btn" data-del="${it.customIdx}" type="button">Borrar</button>`
+          : "";
+        return `
+          <label class="check-item">
+            <input type="checkbox"      
