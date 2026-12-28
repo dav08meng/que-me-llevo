@@ -6,70 +6,110 @@
   <title>¿Qué me llevo? — Equipaje y enchufes</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #070d1a;
+      --surface: rgba(15, 23, 42, 0.88);
+      --card: #111c33;
+      --card-2: #162442;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-2: #818cf8;
       --ok: #22c55e;
       --warn: #f59e0b;
-      --border: #334155;
+      --border: rgba(148, 163, 184, 0.22);
+      --shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
     }
     body.light {
-      --bg: #f1f5f9;
+      --bg: #eef4ff;
+      --surface: rgba(255, 255, 255, 0.92);
       --card: #ffffff;
+      --card-2: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
+      --accent-2: #4f46e5;
       --ok: #16a34a;
       --warn: #d97706;
-      --border: #cbd5e1;
+      --border: rgba(15, 23, 42, 0.12);
+      --shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.18), transparent 45%),
+        var(--bg);
       color: var(--text);
       padding: 20px;
+      min-height: 100vh;
     }
-    .app { max-width: 820px; margin: 0 auto; }
-    .top {
+    .app { max-width: 900px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.16)), var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
-    h1 { margin: 0 0 6px; font-size: 1.7rem; }
-    .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0; font-size: 0.96rem; }
     button {
       border: 1px solid var(--border);
-      background: var(--card);
+      background: var(--card-2);
       color: var(--text);
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
     }
     button.primary {
-      background: var(--accent);
-      color: #082f49;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
       border-color: transparent;
-      font-weight: 600;
+    }
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
     .controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
     }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     select, input {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
@@ -77,32 +117,61 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 14px;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
-    .grid .card { margin-top: 0; }
-    .card h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
-    .row { margin: 8px 0; line-height: 1.45; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card h2 { margin: 0; font-size: 1.2rem; color: var(--accent); }
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+    }
+    .row { margin: 9px 0; line-height: 1.5; font-size: 0.95rem; }
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
     }
-    .badge-ok { background: rgba(34, 197, 94, 0.18); color: var(--ok); }
-    .badge-warn { background: rgba(245, 158, 11, 0.2); color: var(--warn); }
-    a { color: var(--accent); }
+    .badge-ok { background: rgba(34, 197, 94, 0.16); color: var(--ok); border: 1px solid rgba(34, 197, 94, 0.3); }
+    .badge-warn { background: rgba(245, 158, 11, 0.18); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.35); }
+    a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .kpi .k-label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .k-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
     .progress-wrap {
-      height: 8px;
+      height: 10px;
       background: rgba(148, 163, 184, 0.2);
       border-radius: 999px;
       overflow: hidden;
@@ -111,84 +180,104 @@
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: var(--ok);
-      transition: width 0.2s ease;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.25s ease;
     }
     .check-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--border);
     }
     .check-item:last-child { border-bottom: none; }
-    .check-item input { width: auto; transform: scale(1.2); }
+    .check-item input { width: auto; transform: scale(1.25); accent-color: var(--accent); }
     .check-item span.done { text-decoration: line-through; color: var(--muted); }
-    .del-btn { margin-left: auto; padding: 4px 8px; font-size: 0.8rem; }
-    .add-row { display: flex; gap: 8px; margin-top: 12px; }
+    .del-btn { margin-left: auto; padding: 5px 10px; font-size: 0.8rem; }
+    .add-row { display: flex; gap: 8px; margin-top: 14px; }
     .actions-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .meta { margin-top: 12px; font-size: 0.8rem; color: var(--muted); }
+    .meta { margin-top: 12px; font-size: 0.82rem; color: var(--muted); }
+    .error-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="top">
+    <div id="errorBanner" class="error-banner"></div>
+    <header class="hero">
       <div>
+        <div class="hero-tag">Guía de viaje · iPad &amp; Web</div>
         <h1>¿Qué me llevo de viaje?</h1>
-        <p class="sub">Equipaje, enchufes desde España, presupuesto y checklist guardado en tu iPad.</p>
+        <p class="sub">Equipaje de cabina, enchufes desde España, presupuesto y checklist guardado.</p>
       </div>
       <button id="themeBtn" type="button">Tema claro</button>
-    </div>
+    </header>
 
-    <div class="controls">
-      <div>
-        <label for="airlineSearch">Buscar aerolínea</label>
-        <input id="airlineSearch" type="search" placeholder="Ej. Ryanair, Wizz..." />
+    <section class="panel">
+      <div class="controls">
+        <div>
+          <label for="airlineSearch">Buscar aerolínea</label>
+          <input id="airlineSearch" type="search" placeholder="Ej. Ryanair, Wizz..." />
+        </div>
+        <div>
+          <label for="airlineSelect">Aerolínea</label>
+          <select id="airlineSelect"></select>
+        </div>
+        <div>
+          <label for="countrySearch">Buscar destino</label>
+          <input id="countrySearch" type="search" placeholder="Ej. Japón, Italia..." />
+        </div>
+        <div>
+          <label for="countrySelect">Destino</label>
+          <select id="countrySelect"></select>
+        </div>
+        <div>
+          <label for="daysInput">Días de viaje</label>
+          <input id="daysInput" type="number" min="1" max="90" value="5" />
+        </div>
+        <div>
+          <label for="climateSelect">Tipo de viaje</label>
+          <select id="climateSelect">
+            <option value="templado">Templado / ciudad</option>
+            <option value="frio">Frío / invierno</option>
+            <option value="playa">Playa / calor</option>
+          </select>
+        </div>
+        <div>
+          <label for="budgetInput">Presupuesto diario (€)</label>
+          <input id="budgetInput" type="number" min="0" max="2000" step="5" value="80" />
+        </div>
       </div>
-      <div>
-        <label for="airlineSelect">Aerolínea</label>
-        <select id="airlineSelect"></select>
-      </div>
-      <div>
-        <label for="countrySearch">Buscar destino</label>
-        <input id="countrySearch" type="search" placeholder="Ej. Japón, Italia..." />
-      </div>
-      <div>
-        <label for="countrySelect">Destino</label>
-        <select id="countrySelect"></select>
-      </div>
-      <div>
-        <label for="daysInput">Días de viaje</label>
-        <input id="daysInput" type="number" min="1" max="90" value="5" />
-      </div>
-      <div>
-        <label for="climateSelect">Tipo de viaje</label>
-        <select id="climateSelect">
-          <option value="templado">Templado / ciudad</option>
-          <option value="frio">Frío / invierno</option>
-          <option value="playa">Playa / calor</option>
-        </select>
-      </div>
-      <div>
-        <label for="budgetInput">Presupuesto diario (€)</label>
-        <input id="budgetInput" type="number" min="0" max="2000" step="5" value="80" />
-      </div>
-    </div>
+    </section>
 
     <div class="grid">
       <section class="card" id="airlineCard"></section>
       <section class="card" id="countryCard"></section>
     </div>
 
-    <section class="card">
-      <h2>Presupuesto estimado y cabina</h2>
-      <div id="budgetBox" class="row"></div>
+    <section class="card" style="margin-bottom:16px;">
+      <div class="card-head">
+        <h2>Presupuesto y normas de cabina</h2>
+        <span class="pill">Referencia 2026</span>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
       <div class="row"><strong>Líquidos:</strong> envases de máx. 100 ml en bolsa transparente (salvo controles con escáner nuevo donde aplique).</div>
       <div class="row"><strong>Baterías externas:</strong> siempre en equipaje de mano, nunca facturadas.</div>
     </section>
 
     <section class="card">
-      <h2>Checklist inteligente</h2>
+      <div class="card-head">
+        <h2>Checklist inteligente</h2>
+        <span class="pill" id="progressPill">0%</span>
+      </div>
       <div id="progressText" class="meta"></div>
       <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
       <div id="checklistBox"></div>
@@ -208,8 +297,37 @@
       { name: "Ryanair", personal: "40 × 20 × 25 cm (gratis)", cabin: "55 × 40 × 20 cm, 10 kg (prioridad)", tip: "Revisa la mochila antes de embarcar.", url: "https://help.ryanair.com/", updated: "2026" },
       { name: "Vueling", personal: "40 × 20 × 30 cm, 10 kg", cabin: "55 × 40 × 20 cm, 10 kg (según tarifa)", tip: "Confirma tu tarifa en el pase de abordar.", url: "https://www.vueling.com/", updated: "2026" },
       { name: "Iberia", personal: "40 × 30 × 15 cm", cabin: "56 × 40 × 25 cm, 10 kg (según billete)", tip: "En vuelos llenos pueden bodeguear cabina.", url: "https://www.iberia.com/", updated: "2026" },
-      { name: "Iberia Express", personal: "40 × 30 × 15 cm", cabin: "56 × 40 × 25 cm, 10 kg", tip: "Misma política base que Iberia en corto radio.", url: "https://www.iberiaexpress.com/", updated:
-      const STORE_KEY = "qml_state_v1";
+      { name: "Iberia Express", personal: "40 × 30 × 15 cm", cabin: "56 × 40 × 25 cm, 10 kg", tip: "Misma política base que Iberia en corto radio.", url: "https://www.iberiaexpress.com/", updated: "2026" },
+      { name: "easyJet", personal: "45 × 36 × 20 cm, 15 kg", cabin: "56 × 45 × 25 cm, 15 kg (extra)", tip: "Bulto base algo más amplio que otras low-cost.", url: "https://www.easyjet.com/", updated: "2026" },
+      { name: "Air Europa", personal: "40 × 30 × 15 cm", cabin: "55 × 35 × 25 cm, 10 kg", tip: "Comprueba dimensiones en rutas transatlánticas.", url: "https://www.aireuropa.com/", updated: "2026" },
+      { name: "Transavia", personal: "40 × 30 × 20 cm", cabin: "55 × 40 × 25 cm, 10 kg (extra)", tip: "La cabina extra se agota rápido en temporada alta.", url: "https://www.transavia.com/", updated: "2026" },
+      { name: "Wizz Air", personal: "40 × 30 × 20 cm, 10 kg", cabin: "55 × 40 × 23 cm, 10 kg (WIZZ Priority)", tip: "Muy estrictos con el tamaño en puerta.", url: "https://wizzair.com/", updated: "2026" },
+      { name: "Lufthansa", personal: "40 × 30 × 10 cm", cabin: "55 × 40 × 23 cm, 8 kg", tip: "Ojo con el límite de peso de 8 kg en cabina.", url: "https://www.lufthansa.com/", updated: "2026" },
+      { name: "Emirates", personal: "Maletín/bolso de mano", cabin: "55 × 38 × 20 cm, 7 kg (Economy)", tip: "Revisa restricciones de baterías en rutas largas.", url: "https://www.emirates.com/", updated: "2026" }
+    ];
+
+    const COUNTRIES = [
+      { name: "Reino Unido", plugs: "Tipo G", needsAdapter: true, voltage: "230 V / 50 Hz", currency: "GBP", note: "Revisa ETA/pasaporte y roaming.", updated: "2026" },
+      { name: "Estados Unidos", plugs: "Tipos A y B", needsAdapter: true, voltage: "120 V / 60 Hz", currency: "USD", note: "Cuidado con secadores/planchas sin 100–240 V.", updated: "2026" },
+      { name: "Japón", plugs: "Tipos A y B", needsAdapter: true, voltage: "100 V / 50–60 Hz", currency: "JPY", note: "Lleva efectivo para comercios pequeños.", updated: "2026" },
+      { name: "Portugal", plugs: "Tipos C y F", needsAdapter: false, voltage: "230 V / 50 Hz", currency: "EUR", note: "Mismo enchufe que en España.", updated: "2026" },
+      { name: "Francia", plugs: "Tipos C y E", needsAdapter: false, voltage: "230 V / 50 Hz", currency: "EUR", note: "Sin adaptador desde España.", updated: "2026" },
+      { name: "Italia", plugs: "Tipos C, F y L", needsAdapter: false, voltage: "230 V / 50 Hz", currency: "EUR", note: "Enchufes compatibles en hoteles habituales.", updated: "2026" },
+      { name: "Alemania", plugs: "Tipos C y F", needsAdapter: false, voltage: "230 V / 50 Hz", currency: "EUR", note: "Sin adaptador desde España.", updated: "2026" },
+      { name: "Países Bajos", plugs: "Tipos C y F", needsAdapter: false, voltage: "230 V / 50 Hz", currency: "EUR", note: "Sin adaptador desde España.", updated: "2026" },
+      { name: "Irlanda", plugs: "Tipo G", needsAdapter: true, voltage: "230 V / 50 Hz", currency: "EUR", note: "Usa enchufe británico (Tipo G).", updated: "2026" },
+      { name: "Suiza", plugs: "Tipos C y J", needsAdapter: true, voltage: "230 V / 50 Hz", currency: "CHF", note: "Moneda distinta al euro; revisa tarifas.", updated: "2026" },
+      { name: "Canadá", plugs: "Tipos A y B", needsAdapter: true, voltage: "120 V / 60 Hz", currency: "CAD", note: "Comprueba eTA y voltaje de aparatos.", updated: "2026" },
+      { name: "México", plugs: "Tipos A y B", needsAdapter: true, voltage: "127 V / 60 Hz", currency: "MXN", note: "Revisa vacunas/seguro médico de viaje.", updated: "2026" },
+      { name: "Argentina", plugs: "Tipos C, I", needsAdapter: true, voltage: "220 V / 50 Hz", currency: "ARS", note: "Puede requerir adaptador específico.", updated: "2026" },
+      { name: "Brasil", plugs: "Tipos C y N", needsAdapter: true, voltage: "127/220 V / 60 Hz", currency: "BRL", note: "Varía según estado.", updated: "2026" },
+      { name: "Marruecos", plugs: "Tipos C y E", needsAdapter: false, voltage: "220 V / 50 Hz", currency: "MAD", note: "Lleva efectivo para zocos y taxis.", updated: "2026" },
+      { name: "Turquía", plugs: "Tipos C y F", needsAdapter: false, voltage: "230 V / 50 Hz", currency: "TRY", note: "Comprueba vigencia de pasaporte.", updated: "2026" },
+      { name: "Tailandia", plugs: "Tipos A, B, C, F, O", needsAdapter: true, voltage: "220 V / 50 Hz", currency: "THB", note: "Lleva repelente y efectivo.", updated: "2026" },
+      { name: "Australia", plugs: "Tipo I", needsAdapter: true, voltage: "230 V / 50 Hz", currency: "AUD", note: "Estricto con comida y productos naturales.", updated: "2026" }
+    ];
+
+    const STORE_KEY = "qml_state_v2";
     const defaultState = {
       theme: "dark",
       airlineIdx: 0,
@@ -223,7 +341,15 @@
 
     function loadState() {
       try {
-        return { ...defaultState, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") };
+        const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+        return {
+          ...defaultState,
+          ...raw,
+          airlineIdx: Number.isInteger(raw.airlineIdx) && raw.airlineIdx >= 0 && raw.airlineIdx < AIRLINES.length ? raw.airlineIdx : 0,
+          countryIdx: Number.isInteger(raw.countryIdx) && raw.countryIdx >= 0 && raw.countryIdx < COUNTRIES.length ? raw.countryIdx : 0,
+          checked: raw.checked && typeof raw.checked === "object" ? raw.checked : {},
+          customItems: Array.isArray(raw.customItems) ? raw.customItems : []
+        };
       } catch {
         return { ...defaultState };
       }
@@ -231,10 +357,11 @@
 
     let state = loadState();
     function saveState() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
     }
 
     const els = {
+      errorBanner: document.getElementById("errorBanner"),
       themeBtn: document.getElementById("themeBtn"),
       airlineSearch: document.getElementById("airlineSearch"),
       airlineSelect: document.getElementById("airlineSelect"),
@@ -245,8 +372,9 @@
       budgetInput: document.getElementById("budgetInput"),
       airlineCard: document.getElementById("airlineCard"),
       countryCard: document.getElementById("countryCard"),
-      budgetBox: document.getElementById("budgetBox"),
+      kpiGrid: document.getElementById("kpiGrid"),
       checklistBox: document.getElementById("checklistBox"),
+      progressPill: document.getElementById("progressPill"),
       progressText: document.getElementById("progressText"),
       progressBar: document.getElementById("progressBar"),
       customItemInput: document.getElementById("customItemInput"),
@@ -267,58 +395,151 @@
         .filter(({ item }) => item.name.toLowerCase().includes(q));
       const pool = matches.length ? matches : list.map((item, idx) => ({ item, idx }));
       selectEl.innerHTML = pool
-        .map(({ item, idx }) => `<option value="${idx}">${item.name}</option>`) .join(""); const valid = pool.some((m) => m.idx === currentIdx) ? currentIdx : pool[0].idx; selectEl.value = String(valid); return valid; }  function buildItems(country, days, climate) { const items = [ { id: "base_1", text: `${days} mudas y calcetines (o plan de lavandería)` },
-        { id: "base_2", text: country.needsAdapter ? `Adaptador de enchufe (${country.plugs})` : "Cargador habitual (sin adaptador)" }, { id: "base_3", text: "Batería externa (siempre en equipaje de mano)" }, { id: "base_4", text: "Documentación, tarjetas y copia digital del billete" }, { id: "base_5", text: "Botiquín básico y medicación con receta" } ]; if (climate === "frio") { items.push({ id: "cli_1", text: "Abrigo térmico, gorro, guantes y bufanda" }); } else if (climate === "playa") { items.push({ id: "cli_2", text: "Bañador, protector solar y chanclas" }); } else { items.push({ id: "cli_3", text: "Chaqueta ligera o cortavientos" }); } state.customItems.forEach((txt, i) => items.push({ id: `custom_${i}`, text: txt, customIdx: i }));
+        .map(({ item, idx }) => `<option value="${idx}">${item.name}</option>`)
+        .join("");
+      const valid = pool.some((m) => m.idx === currentIdx) ? currentIdx : pool[0].idx;
+      selectEl.value = String(valid);
+      return valid;
+    }
+
+    function buildItems(country, days, climate) {
+      const items = [
+        { id: "base_1", text: `${days} mudas y calcetines (o plan de lavandería)` },
+        { id: "base_2", text: country.needsAdapter ? `Adaptador de enchufe (${country.plugs})` : "Cargador habitual (sin adaptador)" },
+        { id: "base_3", text: "Batería externa (siempre en equipaje de mano)" },
+        { id: "base_4", text: "Documentación, tarjetas y copia digital del billete" },
+        { id: "base_5", text: "Botiquín básico y medicación con receta" }
+      ];
+      if (climate === "frio") items.push({ id: "cli_1", text: "Abrigo térmico, gorro, guantes y bufanda" });
+      else if (climate === "playa") items.push({ id: "cli_2", text: "Bañador, protector solar y chanclas" });
+      else items.push({ id: "cli_3", text: "Chaqueta ligera o cortavientos" });
+      state.customItems.forEach((txt, i) => items.push({ id: `custom_${i}`, text: txt, customIdx: i }));
       return items;
     }
 
     function render() {
-      applyTheme();
-      state.airlineIdx = fillSelect(els.airlineSelect, AIRLINES, els.airlineSearch.value, state.airlineIdx);
-      state.countryIdx = fillSelect(els.countrySelect, COUNTRIES, els.countrySearch.value, state.countryIdx);
-      els.daysInput.value = state.days;
-      els.climateSelect.value = state.climate;
-      els.budgetInput.value = state.budget;
+      try {
+        els.errorBanner.style.display = "none";
+        applyTheme();
+        state.airlineIdx = fillSelect(els.airlineSelect, AIRLINES, els.airlineSearch.value, state.airlineIdx);
+        state.countryIdx = fillSelect(els.countrySelect, COUNTRIES, els.countrySearch.value, state.countryIdx);
+        els.daysInput.value = state.days;
+        els.climateSelect.value = state.climate;
+        els.budgetInput.value = state.budget;
 
+        const a = AIRLINES[state.airlineIdx];
+        const c = COUNTRIES[state.countryIdx];
+        const days = Math.max(1, parseInt(state.days || 1, 10));
+        const budget = Math.max(0, parseFloat(state.budget || 0));
+
+        els.airlineCard.innerHTML = `
+          <div class="card-head"><h2>${a.name}</h2><span class="pill">Cabina</span></div>
+          <div class="row"><strong>Artículo personal:</strong> ${a.personal}</div>
+          <div class="row"><strong>Cabina:</strong> ${a.cabin}</div>
+          <div class="row"><strong>Aviso:</strong> ${a.tip}</div>
+          <div class="row"><a href="${a.url}" target="_blank" rel="noopener">Web oficial de equipaje →</a></div>
+          <div class="meta">Referencia: ${a.updated}</div>
+        `;
+
+        const badge = c.needsAdapter
+          ? `<span class="badge badge-warn">Necesitas adaptador desde España</span>`
+          : `<span class="badge badge-ok">No necesitas adaptador</span>`;
+
+        els.countryCard.innerHTML = `
+          <div class="card-head"><h2>${c.name}</h2><span class="pill">${c.currency}</span></div>
+          <div class="row"><strong>Enchufes:</strong> ${c.plugs}</div>
+          <div class="row"><strong>Voltaje:</strong> ${c.voltage}</div>
+          <div class="row"><strong>Moneda:</strong> ${c.currency}</div>
+          <div class="row"><strong>Nota:</strong> ${c.note}</div>
+          ${badge}
+          <div class="meta">Referencia: ${c.updated}</div>
+        `;
+
+        els.kpiGrid.innerHTML = `
+          <div class="kpi"><div class="k-label">Total estimado</div><div class="k-val">${(days * budget).toFixed(0)} €</div></div>
+          <div class="kpi"><div class="k-label">Duración</div><div class="k-val">${days} días</div></div>
+          <div class="kpi"><div class="k-label">Moneda destino</div><div class="k-val">${c.currency}</div></div>
+        `;
+
+        const items = buildItems(c, days, state.climate);
+        const doneCount = items.filter((it) => !!state.checked[it.id]).length;
+        const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+        els.progressPill.textContent = `${pct}%`;
+        els.progressText.textContent = `Completado: ${doneCount} de ${items.length}`;
+        els.progressBar.style.width = `${pct}%`;
+
+        els.checklistBox.innerHTML = items.map((it) => {
+          const checked = !!state.checked[it.id];
+          const del = it.customIdx !== undefined
+            ? `<button class="del-btn" data-del="${it.customIdx}" type="button">Borrar</button>`
+            : "";
+          return `
+            <label class="check-item">
+              <input type="checkbox" data-chk="${it.id}" ${checked ? "checked" : ""} />
+              <span class="${checked ? "done" : ""}">${it.text}</span>
+              ${del}
+            </label>
+          `;
+        }).join("");
+        saveState();
+      } catch (err) {
+        els.errorBanner.style.display = "block";
+        els.errorBanner.textContent = `Error al cargar la vista: ${err.message}`;
+      }
+    }
+
+    els.themeBtn.addEventListener("click", () => { state.theme = state.theme === "light" ? "dark" : "light"; render(); });
+    els.airlineSearch.addEventListener("input", render);
+    els.countrySearch.addEventListener("input", render);
+    els.airlineSelect.addEventListener("change", (e) => { state.airlineIdx = Number(e.target.value); render(); });
+    els.countrySelect.addEventListener("change", (e) => { state.countryIdx = Number(e.target.value); render(); });
+    els.daysInput.addEventListener("input", (e) => { state.days = Math.max(1, parseInt(e.target.value || "1", 10)); render(); });
+    els.climateSelect.addEventListener("change", (e) => { state.climate = e.target.value; render(); });
+    els.budgetInput.addEventListener("input", (e) => { state.budget = Math.max(0, parseFloat(e.target.value || "0")); render(); });
+
+    els.checklistBox.addEventListener("change", (e) => {
+      const id = e.target.dataset.chk;
+      if (!id) return;
+      state.checked[id] = e.target.checked;
+      render();
+    });
+
+    els.checklistBox.addEventListener("click", (e) => {
+      const idx = e.target.dataset.del;
+      if (idx === undefined) return;
+      state.customItems.splice(Number(idx), 1);
+      render();
+    });
+
+    els.addItemBtn.addEventListener("click", () => {
+      const txt = els.customItemInput.value.trim();
+      if (!txt) return;
+      state.customItems.push(txt);
+      els.customItemInput.value = "";
+      render();
+    });
+
+    els.resetChecksBtn.addEventListener("click", () => { state.checked = {}; render(); });
+
+    els.copyBtn.addEventListener("click", async () => {
       const a = AIRLINES[state.airlineIdx];
       const c = COUNTRIES[state.countryIdx];
-      const days = Math.max(1, parseInt(state.days || 1, 10));
-      const budget = Math.max(0, parseFloat(state.budget || 0));
+      const items = buildItems(c, state.days, state.climate);
+      const text = [
+        `Viaje: ${c.name} (${state.days} días) · ${a.name}`,
+        `Presupuesto orientativo: ${(state.days * state.budget).toFixed(0)} €`,
+        ...items.map((it) => `${state.checked[it.id] ? "[x]" : "[ ]"} ${it.text}`)
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        els.copyBtn.textContent = "¡Copiado!";
+        setTimeout(() => { els.copyBtn.textContent = "Copiar resumen para WhatsApp"; }, 1600);
+      } catch {
+        alert(text);
+      }
+    });
 
-      els.airlineCard.innerHTML = `
-        <h2>${a.name}</h2>
-        <div class="row"><strong>Artículo personal:</strong> ${a.personal}</div>
-        <div class="row"><strong>Cabina:</strong> ${a.cabin}</div>
-        <div class="row"><strong>Aviso:</strong> ${a.tip}</div>
-        <div class="row"><a href="${a.url}" target="_blank" rel="noopener">Web oficial</a></div>
-        <div class="meta">Referencia: ${a.updated}</div>
-      `;
-
-      const badge = c.needsAdapter
-        ? `<span class="badge badge-warn">Necesitas adaptador desde España</span>`
-        : `<span class="badge badge-ok">No necesitas adaptador</span>`;
-
-      els.countryCard.innerHTML = `
-        <h2>${c.name}</h2>
-        <div class="row"><strong>Enchufes:</strong> ${c.plugs}</div>
-        <div class="row"><strong>Voltaje:</strong> ${c.voltage}</div>
-        <div class="row"><strong>Moneda:</strong> ${c.currency}</div>
-        <div class="row"><strong>Nota:</strong> ${c.note}</div>${badge}
-        <div class="meta">Referencia: ${c.updated}</div>
-      `;
-
-      els.budgetBox.innerHTML = `<strong>Estimación orientativa:</strong> ${(days * budget).toFixed(0)} € (${days} días × ${budget} €/día, en ${c.currency}).`;
-
-      const items = buildItems(c, days, state.climate);
-      const doneCount = items.filter((it) => !!state.checked[it.id]).length;
-      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
-      els.progressText.textContent = `Completado: ${doneCount} de${items.length} (${pct}\%)`; els.progressBar.style.width = `${pct}%`;
-
-      els.checklistBox.innerHTML = items.map((it) => {
-        const checked = !!state.checked[it.id];
-        const del = it.customIdx !== undefined
-          ? `<button class="del-btn" data-del="${it.customIdx}" type="button">Borrar</button>`
-          : "";
-        return `
-          <label class="check-item">
-            <input type="checkbox"      
+    render();
+  </script>
+</body>
+</html>
