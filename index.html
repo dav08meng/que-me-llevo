@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Qué me llevo? — Equipaje y enchufes</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    select, input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
+    .row { margin: 8px 0; line-height: 1.45; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .badge-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .badge-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    a { color: var(--accent); }
+    .checklist { margin-top: 16px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input { width: auto; transform: scale(1.2); }
+    .meta { margin-top: 14px; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>¿Qué me llevo de viaje?</h1>
+    <p class="sub">Consulta rápida de medidas de cabina, enchufes desde España y checklist.</p>
+
+    <div class="controls">
+      <div>
+        <label for="airlineSelect">Aerolínea</label>
+        <select id="airlineSelect"></select>
+      </div>
+      <div>
+        <label for="countrySelect">Destino</label>
+        <select id="countrySelect"></select>
+      </div>
+      <div>
+        <label for="daysInput">Días de viaje</label>
+        <input id="daysInput" type="number" min="1" max="60" value="5" />
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card" id="airlineCard"></section>
+      <section class="card" id="countryCard"></section>
+    </div>
+
+    <section class="card checklist">
+      <h2>Checklist sugerido</h2>
+      <div id="checklistBox"></div>
+    </section>
+  </div>
+
+  <script>
+    // Datos iniciales de ejemplo: revísalos y actualízalos antes de publicar.
+    const AIRLINES = [
+      {
+        name: "Ryanair",
+        personal: "40 × 20 × 25 cm (gratis bajo el asiento)",
+        cabin: "55 × 40 × 20 cm, máx. 10 kg (requiere prioridad/extra)",
+        tip: "Si no pagas prioridad, revisa bien el tamaño de la mochila.",
+        url: "https://help.ryanair.com/",
+        updated: "2026"
+      },
+      {
+        name: "Vueling",
+        personal: "40 × 20 × 30 cm, máx. 10 kg (incluido)",
+        cabin: "55 × 40 × 20 cm, máx. 10 kg (según tarifa/asiento)",
+        tip: "Comprueba tu tarifa en el pase de abordar antes de ir al aeropuerto.",
+        url: "https://www.vueling.com/",
+        updated: "2026"
+      },
+      {
+        name: "Iberia",
+        personal: "40 × 30 × 15 cm (incluido)",
+        cabin: "56 × 40 × 25 cm, máx. 10 kg (según billete)",
+        tip: "En vuelos llenos pueden bodeguear cabina en puerta sin coste.",
+        url: "https://www.iberia.com/",
+        updated: "2026"
+      },
+      {
+        name: "easyJet",
+        personal: "45 × 36 × 20 cm, máx. 15 kg (incluido)",
+        cabin: "56 × 45 × 25 cm, máx. 15 kg (extra/manos libres)",
+        tip: "El bulto base es algo más generoso que en otras low-cost.",
+        url: "https://www.easyjet.com/",
+        updated: "2026"
+      }
+    ];
+
+    const COUNTRIES = [
+      {
+        name: "Reino Unido",
+        plugs: "Tipo G",
+        needsAdapter: true,
+        voltage: "230 V / 50 Hz",
+        currency: "Libra esterlina (GBP)",
+        note: "Revisa pasaporte/ETA vigente y normas de roaming según operadora.",
+        updated: "2026"
+      },
+      {
+        name: "Estados Unidos",
+        plugs: "Tipos A y B",
+        needsAdapter: true,
+        voltage: "120 V / 60 Hz",
+        currency: "Dólar estadounidense (USD)",
+        note: "Muchos cargadores soportan 100–240 V, pero revisa secadores o planchas.",
+        updated: "2026"
+      },
+      {
+        name: "Japón",
+        plugs: "Tipos A y B",
+        needsAdapter: true,
+        voltage: "100 V / 50–60 Hz",
+        currency: "Yen japonés (JPY)",
+        note: "Lleva efectivo para templos/comercios pequeños y revisa medicación.",
+        updated: "2026"
+      },
+      {
+        name: "Portugal",
+        plugs: "Tipos C y F",
+        needsAdapter: false,
+        voltage: "230 V / 50 Hz",
+        currency: "Euro (EUR)",
+        note: "Mismo enchufe que en España; no necesitas adaptador.",
+        updated: "2026"
+      }
+    ];
+
+    const airlineSelect = document.getElementById("airlineSelect");
+    const countrySelect = document.getElementById("countrySelect");
+    const daysInput = document.getElementById("daysInput");
+    const airlineCard = document.getElementById("airlineCard");
+    const countryCard = document.getElementById("countryCard");
+    const checklistBox = document.getElementById("checklistBox");
+
+    AIRLINES.forEach((a, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = a.name;
+      airlineSelect.appendChild(opt);
+    });
+
+    COUNTRIES.forEach((c, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = c.name;
+      countrySelect.appendChild(opt);
+    });
+
+    function render() {
+      const a = AIRLINES[airlineSelect.value];
+      const c = COUNTRIES[countrySelect.value];
+      const days = Math.max(1, parseInt(daysInput.value || "1", 10));
+
+      airlineCard.innerHTML = `
+        <h2>${a.name}</h2>
+        <div class="row"><strong>Artículo personal:</strong> ${a.personal}</div>
+        <div class="row"><strong>Cabina:</strong> ${a.cabin}</div>
+        <div class="row"><strong>Aviso:</strong> ${a.tip}</div>
+        <div class="row"><a href="${a.url}" target="_blank" rel="noopener">Web oficial de equipaje</a></div>
+        <div class="meta">Referencia: ${a.updated} (verificar antes de volar
