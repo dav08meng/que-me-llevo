@@ -1,0 +1,16 @@
+{
+  "name": "¿Qué me llevo? — Equipaje y enchufes",
+  "short_name": "¿Qué me llevo?",
+  "start_url": "/que-me-llevo/",
+  "scope": "/que-me-llevo/",
+  "display": "standalone",
+  "background_color": "#070d1a",
+  "theme_color": "#070d1a",
+  "icons": [
+    {
+      "src": "https://dav08meng.github.io/que-me-llevo/og.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
